@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secours</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#c8102e">
+<style>
+body{font:1.1rem/1.5 system-ui,sans-serif;margin:0 auto;max-width:520px;padding:20px;background:#fff;color:#1f2430}
+h1{color:#c8102e}
+a,button{display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:18px;border-radius:12px;border:2px solid #c8102e;font:700 1.2rem system-ui,sans-serif;text-align:center;text-decoration:none}
+a{background:#c8102e;color:#fff}
+button{background:#fff;color:#c8102e}
+#aide{background:#f4f5f7;padding:12px;border-radius:8px}
+summary{padding:16px;font-weight:700;background:#f4f5f7;border-left:6px solid #00804a;border-radius:8px;cursor:pointer}
+details{margin:10px 0}
+li{margin:8px 0}
+dialog{border:0;border-radius:16px;padding:20px;width:min(88vw,360px);text-align:center}
+dialog::backdrop{background:#0008}
+</style>
+</head>
+<body>
+<h1>En cas d’urgence</h1>
+<a href="tel:112">112 : urgence (Europe)</a>
+<a href="tel:15">15 : SAMU</a>
+<a href="tel:18">18 : pompiers</a>
+<a href="sms:114">114 : SMS (sourds et malentendants)</a>
+<h2>Les gestes</h2>
+<p>Protégez-vous, puis faites alerter les secours.</p>
+<details name="g"><summary>Ne répond pas, ne respire pas ou mal</summary><ul><li>Allongez sur le dos, basculez doucement la tête et levez le menton (nourrisson : tête droite). Vérifiez la respiration 10 secondes au plus.</li><li>Seul : appelez le 112 ou le 15 en haut-parleur et commencez aussitôt. Faites chercher un défibrillateur.</li><li>Adulte : 30 compressions au centre de la poitrine (5 à 6 cm), puis 2 insufflations.</li><li>Enfant et nourrisson : 15 compressions (un tiers de l’épaisseur du thorax), puis 2 insufflations. Nourrisson : avec les deux pouces.</li><li>Rythme : 100 à 120 par minute. Si vous ne pouvez pas insuffler, massez sans arrêt.</li><li>Défibrillateur : allumez-le et suivez sa voix.</li></ul></details>
+<details name="g"><summary>Ne répond pas mais respire</summary><ul><li>Sans choc ni accident : mettez sur le côté (position latérale de sécurité), bouche ouverte. Nourrisson : sur le côté dans vos bras.</li><li>Après un choc ou cause inconnue : laissez sur le dos, tête basculée, sauf vomissements.</li><li>Surveillez la respiration en continu.</li></ul></details>
+<details name="g"><summary>S’étouffe (ne peut ni parler, ni tousser, ni crier)</summary><ul><li>S’il tousse ou parle : encouragez à tousser, ne tapez pas.</li><li>Sinon : jusqu’à 5 claques entre les omoplates, buste penché en avant.</li><li>Si échec, adulte ou enfant de 1 an et plus : jusqu’à 5 compressions au-dessus du nombril.</li><li>Moins d’1 an : claques tête en bas sur l’avant-bras, puis compressions au milieu de la poitrine avec les deux pouces. Jamais sur le ventre.</li><li>Femme enceinte ou ventre impossible à entourer : compressions sur la poitrine.</li><li>Alternez. S’il perd connaissance : massage cardiaque.</li></ul></details>
+<details name="g"><summary>Saigne beaucoup</summary><ul><li>Appuyez fort et sans relâcher sur la plaie, avec un tissu.</li><li>Allongez la personne. Ne retirez jamais un objet planté.</li><li>Sur un bras ou une jambe, si l’appui ne suffit pas : garrot entre la plaie et le cœur, hors articulation. Notez l’heure.</li></ul></details>
+<details name="g"><summary>Brûlure</summary><ul><li>Refroidissez tout de suite à l’eau tempérée, 10 à 20 minutes. Retirez vêtements et bijoux non collés.</li><li>Étendue, profonde, visage, mains, articulations, chimique ou électrique : appelez le 15.</li><li>Électricité : coupez le courant avant de toucher.</li></ul></details>
+<details name="g"><summary>Malaise</summary><ul><li>Mettez au repos : allongé, ou assis s’il respire mal.</li><li>Douleur dans la poitrine, bras faible, visage déformé ou trouble de la parole : appelez le 15 immédiatement.</li></ul></details>
+<p><small>D’après les références nationales PSC (07-2026). Ce pense-bête ne remplace pas une formation.</small></p>
+<p><a style="background:none;color:#c8102e" href="index.html">Nos formations</a></p>
+<button id="installer">Ajouter l’icône sur mon téléphone</button>
+<dialog id="fen">
+<p style="text-align:center"><img src="icon-192.png" width="96" alt=""></p>
+<p><b>Gardez Secours sur votre téléphone</b></p>
+<p id="aide" hidden></p>
+<button id="oui">Installer l’icône</button>
+<button id="non">Plus tard</button>
+</dialog>
+<script>
+let invite;
+const $=i=>document.getElementById(i);
+const installee=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();invite=e;$('aide').hidden=true;$('oui').hidden=false;});
+addEventListener('appinstalled',()=>{$('fen').close();$('installer').hidden=true;});
+$('installer').onclick=()=>$('fen').showModal();
+$('non').onclick=()=>$('fen').close();
+$('oui').onclick=()=>{
+  if(invite){invite.prompt();invite=null;$('fen').close();return;}
+  $('aide').hidden=false;$('oui').hidden=true;
+  $('aide').textContent=/iphone|ipad|ipod/i.test(navigator.userAgent)
+    ?'Sur iPhone : touchez Partager, puis « Sur l’écran d’accueil ».'
+    :'Si l’icône n’est pas déjà installée : menu ⋮ du navigateur, puis « Ajouter à l’écran d’accueil ».';
+};
+if(installee)$('installer').hidden=true;else $('fen').showModal();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
